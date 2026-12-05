@@ -6,6 +6,7 @@
  var s='fr'; try{s=localStorage.getItem('ma-lang')||'fr'}catch(e){} var q=(location.search.match(/lang=(fr|en|ar)/)||[])[1]; if(q)s=q;
  setLang(s);
  d.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+ var mb=d.querySelector('.menu-btn'); if(mb){mb.addEventListener('click',function(){var o=h.classList.toggle('nav-open');mb.setAttribute('aria-expanded',o)}); d.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('nav-open')})});}
  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var els=d.querySelectorAll('.card,.qcard,.cols3>div,.grid6 figure,.pagehead,.endcard,.callout');
  els.forEach(function(e){e.classList.add('rv')});
