@@ -1,7 +1,8 @@
 (function(){
  var d=document,h=d.documentElement,L=['fr','en','ar'];
  function setLang(l){ if(L.indexOf(l)<0)l='fr'; h.lang=l; h.dir=l==='ar'?'rtl':'ltr'; try{localStorage.setItem('ma-lang',l)}catch(e){}
-  d.querySelectorAll('.langs button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});}
+  d.querySelectorAll('.langs button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
+  d.querySelectorAll('#ftype option').forEach(function(o){var t=o.dataset[l];if(t)o.textContent=t;});}
  var s='fr'; try{s=localStorage.getItem('ma-lang')||'fr'}catch(e){} var q=(location.search.match(/lang=(fr|en|ar)/)||[])[1]; if(q)s=q;
  setLang(s);
  d.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
